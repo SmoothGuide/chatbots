@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Chatbot Guides</title>
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #1b2432;
+    --link: #1656c9;
+    --link-ink: #0e3d92;
+    --wash: #edf3fc;
+    --wash-strong: #dce8fa;
+    --rule: #ccd5e2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  h1, h2, h3 { line-height: 1.25; }
+
+  /* Long words can wrap when the text is made really large */
+  h1, h2, h3, .series-list a { overflow-wrap: anywhere; }
+
+  /* Even line breaks in titles, so one word is not left alone on the last line */
+  h1, h2, h3, .series-list a { text-wrap: balance; }
+
+  /* Page title in capitals, like in the videos (the HTML keeps normal letters).
+     One line on every screen: smaller on phones, bigger from 48rem up. */
+  h1 {
+    font-size: clamp(1.25rem, 8.5vw - 0.25rem, 2.25rem);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin: 0 0 1.5rem;
+  }
+
+  /* Series number in a circle, counted automatically */
+  .series-list { counter-reset: series; }
+  .series-list > li { counter-increment: series; }
+  main { counter-reset: chapter; }
+  .series { counter-increment: chapter; }
+
+  .series-list a::before { content: counter(series); }
+  .series h2::before { content: counter(chapter); }
+
+  .series-list a::before,
+  .series h2::before {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* List of series at the top */
+  .series-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .series-list a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--wash);
+    color: var(--link-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .series-list a:hover { background: var(--wash-strong); }
+
+  /* One series (chapter) */
+  .series {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 2px solid var(--rule);
+    scroll-margin-top: 1rem;
+  }
+
+  .series h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.75rem;
+    margin: 0 0 1.75rem;
+  }
+
+  /* Guides in order, joined by a line */
+  .guides {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: guide;
+  }
+
+  .guides > li {
+    position: relative;
+    counter-increment: guide;
+    padding: 0 0 2.25rem 3.5rem;
+  }
+
+  .guides > li:last-child { padding-bottom: 0; }
+
+  .guides > li::before {
+    content: counter(guide);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .guides > li::after {
+    content: "";
+    position: absolute;
+    left: calc(1.25rem - 1.5px);
+    top: 2.5rem;
+    bottom: 0;
+    width: 3px;
+    background: var(--rule);
+  }
+
+  .guides > li:last-child::after { content: none; }
+
+  .guides h3 {
+    font-size: 1.375rem;
+    margin: 0.35rem 0 0.75rem;
+  }
+
+  /* View and Download buttons, in capitals like in the videos (the HTML keeps normal letters for screen readers) */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 6rem;
+    min-height: 3rem;
+    padding: 0.35rem 1rem;
+    border: 2px solid var(--link);
+    border-radius: 0.6rem;
+    background: var(--paper);
+    color: var(--link-ink);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .links a:hover { background: var(--wash); }
+
+  a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 48rem) {
+    .page { padding-top: 4rem; }
+    h1 { font-size: 2.75rem; }
+    .series h2 { font-size: 2rem; }
+  }
+
+  /* Really narrow screens, for example a phone with the page zoomed in a lot:
+     the numbers go above the text, so titles and buttons get the full width */
+  @media (max-width: 15.99rem) {
+    .page { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .series-list a, .series h2 { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .guides > li { padding-left: 0; padding-top: 3.25rem; }
+    .guides > li::after { content: none; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  How to add a guide: copy one <li> block into the right series.
+  Guides and series are numbered automatically, in the order they appear.
+  A guide goes on the page together with its PDF. Until then it can wait
+  here in a comment, in the right order. A series without any PDF waits
+  in a comment the same way, both its line in the list at the top and its section.
+
+  <li>
+    <h3>Guide title</h3>
+    <p class="links">
+      <a href="SmoothGuide-NAME.pdf">View</a>
+      <a href="https://github.com/smoothguide/chatbots/releases/download/start/SmoothGuide-NAME.pdf">Download</a>
+    </p>
+  </li>
+
+  View opens the copy of the PDF stored next to this page (same folder as index.html).
+  Download uses the copy in the GitHub release "start".
+  smoothguide is the GitHub account SmoothGuide in lowercase (repository chatbots).
+  SmoothGuide-NAME.pdf is the exact name of the PDF, with the same capital letters, in both links,
+  for example SmoothGuide-AI-Chatbots-Can-Play-Many-Roles.pdf.
+-->
+
+<div class="page">
+
+  <header>
+    <h1>AI Chatbot Guides</h1>
+
+    <nav>
+      <ol class="series-list">
+        <li><a href="#first-steps">First Steps with AI Chatbots</a></li>
+        <!-- Hidden until the series has a PDF:
+        <li><a href="#for-home">AI Chatbots for Home</a></li>
+        <li><a href="#friendly-numbers">Friendly Numbers with AI Chatbots</a></li>
+        -->
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Series 1 -->
+    <section class="series" id="first-steps">
+      <h2>First Steps with AI Chatbots</h2>
+      <ol class="guides">
+        <li>
+          <h3>AI Chatbots Can Play Many Roles</h3>
+          <p class="links">
+            <a href="SmoothGuide-AI-Chatbots-Can-Play-Many-Roles.pdf">View</a>
+            <a href="https://github.com/smoothguide/chatbots/releases/download/start/SmoothGuide-AI-Chatbots-Can-Play-Many-Roles.pdf">Download</a>
+          </p>
+        </li>
+        <!-- Sample guides, hidden:
+        <li>
+          <h3>Guide 1</h3>
+          <p class="links">
+            <a href="#">View</a>
+            <a href="#">Download</a>
+          </p>
+        </li>
+        <li>
+          <h3>Guide 2</h3>
+          <p class="links">
+            <a href="#">View</a>
+            <a href="#">Download</a>
+          </p>
+        </li>
+        <li>
+          <h3>Guide 3</h3>
+          <p class="links">
+            <a href="#">View</a>
+            <a href="#">Download</a>
+          </p>
+        </li>
+        -->
+      </ol>
+    </section>
+
+    <!-- Series 2, hidden until it has a PDF:
+    <section class="series" id="for-home">
+      <h2>AI Chatbots for Home</h2>
+      <ol class="guides">
+        <li>
+          <h3>Guide 1</h3>
+          <p class="links">
+            <a href="#">View</a>
+            <a href="#">Download</a>
+          </p>
+        </li>
+        <li>
+          <h3>Guide 2</h3>
+          <p class="links">
+            <a href="#">View</a>
+            <a href="#">Download</a>
+          </p>
+        </li>
+      </ol>
+    </section>
+    -->
+
+    <!-- Series 3, hidden until it has a PDF:
+    <section class="series" id="friendly-numbers">
+      <h2>Friendly Numbers with AI Chatbots</h2>
+      <ol class="guides">
+        <li>
+          <h3>Guide 1</h3>
+          <p class="links">
+            <a href="#">View</a>
+            <a href="#">Download</a>
+          </p>
+        </li>
+        <li>
+          <h3>Guide 2</h3>
+          <p class="links">
+            <a href="#">View</a>
+            <a href="#">Download</a>
+          </p>
+        </li>
+      </ol>
+    </section>
+    -->
+
+  </main>
+
+</div>
+
+</body>
+</html>
